@@ -21,6 +21,10 @@ namespace Tetris {
 
         const string MenuSceneName = "MainMenu";
 
+        // Répétition d'un déplacement maintenu (clavier ou bouton tactile) : délai avant la première répétition, puis intervalle.
+        const float MoveRepeatDelay = 0.17f;
+        const float MoveRepeatInterval = 0.06f;
+
         [SerializeField] Board _board;
         [SerializeField] Spawner _spawner;
         [SerializeField] HUD _hud;
@@ -31,6 +35,8 @@ namespace Tetris {
         float _fallTimer;
         float _elapsed;
         bool _isSoftDropping;
+        int _moveDirection;
+        float _moveRepeatTimer;
 
         public GameMode Mode { get; private set; }
         public int Score { get; private set; }
@@ -94,6 +100,8 @@ namespace Tetris {
                 EndGame(false, "TEMPS ÉCOULÉ");
                 return;
             }
+
+            RepeatMove();
 
             _fallTimer += Time.deltaTime;
             if (_fallTimer >= (_isSoftDropping ? _config.softDropInterval : FallInterval)) {
@@ -202,9 +210,27 @@ namespace Tetris {
         // ---------- Inputs ----------
 
         void OnMove(MoveInputEvent e) {
-            if (_state != State.Playing || _current == null || e.Direction == 0) return;
+            // La direction est retenue même hors partie : le relâchement pendant une pause doit arrêter la répétition.
+            _moveDirection = e.Direction;
+            _moveRepeatTimer = MoveRepeatDelay;
+            if (e.Direction != 0) TryMove(e.Direction);
+        }
 
-            var direction = new Vector2Int(SpoofGoofSettings.IsCompassBroken ? -e.Direction : e.Direction, 0);
+        /// <summary>Tant qu'une direction est maintenue, déplace la pièce à intervalle régulier après un court délai.</summary>
+        void RepeatMove() {
+            if (_moveDirection == 0) return;
+
+            _moveRepeatTimer -= Time.deltaTime;
+            for (int i = 0; i < 3 && _moveRepeatTimer <= 0f; i++) {
+                _moveRepeatTimer += MoveRepeatInterval;
+                TryMove(_moveDirection);
+            }
+        }
+
+        void TryMove(int input) {
+            if (_state != State.Playing || _current == null) return;
+
+            var direction = new Vector2Int(SpoofGoofSettings.IsCompassBroken ? -input : input, 0);
             if (_current.CanMove(direction)) {
                 _current.Move(direction);
                 EventBus<BlocMovedEvent>.Publish(new BlocMovedEvent());

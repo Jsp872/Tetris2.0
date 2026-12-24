@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Common.uss" />
     <Style src="MainMenu.uss" />
+    <Style src="Portrait.uss" />
     <ui:VisualElement name="root" class="menu-root">
 
         <!-- Fond qui suit la musique : deux calques en fondu enchaîné (MusicCarousel) -->

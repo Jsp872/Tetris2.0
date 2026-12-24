@@ -89,7 +89,8 @@ namespace Tetris {
             RefreshCover();
         }
 
-        void RefreshCover() {
+        /// <summary>Recalcule la taille de l'image de fond (appelé aussi quand la caméra change de cadrage).</summary>
+        public void RefreshCover() {
             if (_cover == null) return;
 
             Sprite sprite = LockerContent.GetCoverSprite(LockerContent.CurrentGameplayMusic);
@@ -152,6 +153,9 @@ namespace Tetris {
 
         /// <summary>Décale la caméra de <paramref name="panelOffset"/> pixels de l'interface vers la droite (le plateau part à gauche).</summary>
         void ShiftCamera(VisualElement root, float panelOffset) {
+            // En portrait, la caméra est cadrée sur le plateau par GameplayFraming ; la playlist est masquée.
+            if (ResponsiveUi.IsPortrait) return;
+
             Camera mainCamera = Camera.main;
             float panelWidth = root.worldBound.width;
             if (mainCamera == null || panelWidth <= 0f) return;

@@ -55,6 +55,9 @@ namespace Tetris {
         }
 
         static void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
+            // Pas de curseur sur un téléphone (et pas de touche C pour dessiner).
+            if (UnityEngine.Device.Application.isMobilePlatform) return;
+
             MainMenu menu = FindAnyObjectByType<MainMenu>();
             if (menu != null) menu.gameObject.AddComponent<CursorTrail>();
         }

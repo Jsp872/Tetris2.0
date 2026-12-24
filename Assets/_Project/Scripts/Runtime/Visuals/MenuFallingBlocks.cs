@@ -47,6 +47,16 @@ namespace Tetris {
             }
         }
 
+        /// <summary>Largeur de la zone : celle de l'inspecteur, ou la vue de la caméra en portrait (sinon la plupart des pièces tombent hors écran).</summary>
+        float Width {
+            get {
+                Camera view = Camera.main;
+                if (!ResponsiveUi.IsPortrait || view == null) return _area.x;
+
+                return view.orthographicSize * 2f * view.aspect + 2f;
+            }
+        }
+
         void Respawn(int index, float y) {
             Transform piece = _pieces[index];
             for (int c = piece.childCount - 1; c >= 0; c--) {
@@ -70,7 +80,7 @@ namespace Tetris {
                 spriteRenderer.sortingOrder = _sortingOrder;
             }
 
-            piece.localPosition = new Vector3(Random.Range(-_area.x / 2f, _area.x / 2f), y);
+            piece.localPosition = new Vector3(Random.Range(-Width / 2f, Width / 2f), y);
             piece.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
             piece.localScale = Vector3.one * Random.Range(_scale.x, _scale.y);
             _speeds[index] = Random.Range(_fallSpeed.x, _fallSpeed.y);

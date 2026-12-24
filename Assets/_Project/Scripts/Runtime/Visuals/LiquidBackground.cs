@@ -38,6 +38,15 @@ namespace Tetris {
             CreateBlobs();
         }
 
+        /// <summary>Zone des taches : celle réglée dans l'inspecteur, ou la vue de la caméra en portrait (plus haute que large).</summary>
+        Vector2 GetArea() {
+            Camera view = Camera.main;
+            if (!ResponsiveUi.IsPortrait || view == null) return _area;
+
+            float height = view.orthographicSize * 2f;
+            return new Vector2(height * view.aspect, height) * 0.9f;
+        }
+
         void CreateBlobs() {
             if (_blobs != null) {
                 foreach (Transform blob in _blobs) Destroy(blob.gameObject);
@@ -64,12 +73,13 @@ namespace Tetris {
 
         void Update() {
             float t = Time.unscaledTime * _speed;
+            Vector2 area = GetArea();
 
             for (int i = 0; i < _blobs.Length; i++) {
                 float seed = _seeds[i];
                 float x = Mathf.PerlinNoise(seed, t) - 0.5f;
                 float y = Mathf.PerlinNoise(t, seed) - 0.5f;
-                _blobs[i].localPosition = new Vector3(x * _area.x, y * _area.y);
+                _blobs[i].localPosition = new Vector3(x * area.x, y * area.y);
 
                 float pulse = 1f + 0.25f * Mathf.Sin(t * 6f + seed);
                 _blobs[i].localScale = Vector3.one * (_blobSize * pulse);

@@ -65,9 +65,12 @@ namespace Tetris {
             AddVolume("EFFETS", () => GameSettings.SfxVolume, v => GameSettings.SfxVolume = v);
             AddVolume("MÈMES", () => GameSettings.MemeVolume, v => GameSettings.MemeVolume = v);
 
-            AddSection("AFFICHAGE");
-            AddDisplayRows();
-            AddChoice("VSYNC", new[] { "ACTIVÉE", "DÉSACTIVÉE" }, GameSettings.VSync ? 0 : 1, i => GameSettings.VSync = i == 0);
+            // Écran, résolution et VSync n'ont pas de sens sur un téléphone (le système gère l'affichage).
+            if (!UnityEngine.Device.Application.isMobilePlatform) {
+                AddSection("AFFICHAGE");
+                AddDisplayRows();
+                AddChoice("VSYNC", new[] { "ACTIVÉE", "DÉSACTIVÉE" }, GameSettings.VSync ? 0 : 1, i => GameSettings.VSync = i == 0);
+            }
 
             AddSection("DONNÉES");
             AddResetRecords();

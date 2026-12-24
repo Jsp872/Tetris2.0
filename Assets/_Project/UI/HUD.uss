@@ -525,3 +525,120 @@ Button.overlay-button--primary {
     margin: 0;
     padding: 0 20px;
 }
+
+/* ---------- Boutons tactiles (TouchControls.cs) ---------- */
+/* Cachés tant que la racine n'a pas la classe "touch" (ResponsiveUi.cs). */
+
+.touch-controls {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 12px 16px 12px;
+}
+
+.touch .touch-controls {
+    display: flex;
+}
+
+.touch-controls__top {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.touch-controls__row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.touch-controls__group {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.touch-button {
+    width: 112px;
+    height: 112px;
+    margin: 0 5px;
+    border-radius: 56px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.16);
+    border-top-color: rgba(255, 255, 255, 0.45);
+    scale: 1 1;
+    transition-property: scale, background-color;
+    transition-duration: 0.08s, 0.08s;
+    transition-timing-function: ease-out, ease-out;
+}
+
+.touch-button--main {
+    width: 124px;
+    height: 124px;
+    border-radius: 62px;
+    background-color: rgba(125, 200, 255, 0.18);
+    border-color: rgba(140, 225, 255, 0.4);
+}
+
+.touch-button--small {
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+    margin: 0 5px;
+}
+
+.touch-button--pressed {
+    scale: 0.92 0.92;
+    background-color: rgba(125, 200, 255, 0.34);
+}
+
+/* Chevrons dessinés avec deux bordures, comme ceux du carrousel (le translate recentre le dessin). */
+.touch-icon {
+    width: 30px;
+    height: 30px;
+    border-left-width: 6px;
+    border-top-width: 6px;
+    border-color: rgb(255, 255, 255);
+    border-top-left-radius: 5px;
+}
+
+.touch-icon--left {
+    rotate: -45deg;
+    translate: 8px 0;
+}
+
+.touch-icon--right {
+    rotate: 135deg;
+    translate: -8px 0;
+}
+
+.touch-icon--down {
+    rotate: 225deg;
+    translate: 0 -8px;
+}
+
+/* Rotation : anneau ouvert en haut. */
+.touch-icon-rotate {
+    width: 46px;
+    height: 46px;
+    border-width: 6px;
+    border-radius: 23px;
+    border-color: rgb(255, 255, 255);
+    border-top-color: rgba(255, 255, 255, 0);
+}
+
+.touch-icon-pause {
+    flex-direction: row;
+}
+
+.touch-icon-pause__bar {
+    width: 7px;
+    height: 24px;
+    margin: 0 3px;
+    border-radius: 3px;
+    background-color: rgb(255, 255, 255);
+}

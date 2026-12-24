@@ -19,6 +19,9 @@ namespace Tetris {
         const string CountdownPopClass = "countdown--pop";
         const string RecordClass = "overlay__record--new";
 
+        /// <summary>En portrait, la colonne des prochaines pièces est plus étroite : les cases sont réduites d'autant.</summary>
+        const float PortraitPreviewScale = 0.65f;
+
         [Tooltip("Taille d'une case dans la preview de la prochaine pièce, puis des suivantes.")]
         [SerializeField] float _firstPreviewCellSize = 30f;
         [SerializeField] float _otherPreviewCellSize = 22f;
@@ -46,6 +49,10 @@ namespace Tetris {
 
         void OnEnable() {
             EventBus<NextBlocsChangedEvent>.Subscribe(OnNextBlocsChanged);
+
+            // Adaptation téléphone : boutons tactiles et cadrage du plateau en portrait (rien ne se passe sur PC en paysage).
+            if (!TryGetComponent(out TouchControls _)) gameObject.AddComponent<TouchControls>();
+            if (!TryGetComponent(out GameplayFraming _)) gameObject.AddComponent<GameplayFraming>();
         }
 
         void OnDisable() {
@@ -90,7 +97,8 @@ namespace Tetris {
         public void SetPaused(bool isPaused) {
             if (!EnsureInitialized()) return;
 
-            ShowOverlay(isPaused, "PAUSE", "Échap pour reprendre  ·  N / B pour changer de musique", "", "", false, "REPRENDRE");
+            string hint = ResponsiveUi.IsTouchDevice ? "" : "Échap pour reprendre  ·  N / B pour changer de musique";
+            ShowOverlay(isPaused, "PAUSE", hint, "", "", false, "REPRENDRE");
         }
 
         /// <summary>Écran de fin : titre, résultat, ligne de record, boutons Rejouer / Menu.</summary>
@@ -125,7 +133,9 @@ namespace Tetris {
                 var item = new VisualElement();
                 item.AddToClassList("preview");
                 item.AddToClassList(i == 0 ? "preview--first" : "preview--other");
-                item.Add(CreateShape(e.NextBlocs[i], i == 0 ? _firstPreviewCellSize : _otherPreviewCellSize));
+                float cellSize = i == 0 ? _firstPreviewCellSize : _otherPreviewCellSize;
+                if (ResponsiveUi.IsPortrait) cellSize *= PortraitPreviewScale;
+                item.Add(CreateShape(e.NextBlocs[i], cellSize));
                 _nextList.Add(item);
             }
         }

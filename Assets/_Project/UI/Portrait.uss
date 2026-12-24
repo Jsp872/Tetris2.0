@@ -1,0 +1,521 @@
+/* =====================================================================
+   Portrait (téléphone) - surcharges des mises en page pensées pour 1920×1080.
+   Toutes les règles sont préfixées par ".portrait", classe posée sur la racine de chaque UIDocument
+   par ResponsiveUi.cs quand l'écran est plus haut que large. Sans elle, ce fichier ne change rien.
+   En portrait l'interface fait 540 px de large (voir ResponsiveUi.PortraitWidth) : les tailles
+   ci-dessous sont dans cette unité. ".touch" ajoute les boutons tactiles en bas du HUD.
+   ===================================================================== */
+
+/* ---------- HUD : statistiques en haut, plateau au milieu, prochaines pièces à droite ---------- */
+
+.portrait .root {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.portrait .side--left {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+}
+
+.portrait .side--left .glass {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin: 0 4px;
+    padding: 8px 12px 12px 12px;
+    border-radius: 22px;
+}
+
+.portrait .stat--mode {
+    display: none;
+}
+
+.portrait .stat .label-caption,
+.portrait .next .label-caption {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 0 0 2px 2px;
+}
+
+.portrait .stat__value {
+    font-size: 30px;
+    margin: 0;
+}
+
+/* Le plateau est dessiné par la caméra (GameplayFraming.cs) dans cet emplacement. */
+.portrait .board-space {
+    position: absolute;
+    left: 10px;
+    right: 148px;
+    top: 104px;
+    bottom: 20px;
+    width: auto;
+    height: auto;
+}
+
+.portrait.touch .board-space {
+    bottom: 236px;
+}
+
+.portrait .side--right {
+    position: absolute;
+    right: 10px;
+    top: 104px;
+    width: 128px;
+    height: auto;
+}
+
+.portrait .side--right .glass {
+    margin-bottom: 0;
+    padding: 10px 8px 12px 8px;
+    border-radius: 24px;
+}
+
+.portrait .preview--first {
+    height: 84px;
+    border-radius: 18px;
+}
+
+.portrait .preview--other {
+    height: 56px;
+}
+
+.portrait .preview {
+    margin-top: 8px;
+}
+
+/* Le clavier n'a pas de sens ici ; la playlist en jeu est cachée (pas de place). */
+.portrait .controls,
+.portrait .carousel--game {
+    display: none;
+}
+
+.portrait .root--playlist {
+    padding-left: 0;
+}
+
+/* Pause et fin de partie */
+
+.portrait .overlay__card {
+    padding: 28px 28px 30px 28px;
+    border-radius: 36px;
+}
+
+.portrait .overlay__title {
+    font-size: 54px;
+    letter-spacing: 4px;
+}
+
+.portrait .overlay__subtitle {
+    font-size: 15px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    max-width: 380px;
+}
+
+.portrait .overlay__value {
+    font-size: 44px;
+}
+
+.portrait .overlay__record {
+    font-size: 15px;
+}
+
+.portrait .overlay__buttons {
+    flex-direction: column;
+    align-self: stretch;
+    margin-top: 22px;
+}
+
+.portrait Button.overlay-button {
+    width: auto;
+    height: 68px;
+    margin: 10px 0 0 0;
+    font-size: 22px;
+}
+
+.portrait .countdown {
+    font-size: 150px;
+}
+
+/* Mèmes et easter egg */
+
+.portrait .meme-plankton {
+    left: 10px;
+    bottom: 240px;
+    width: 150px;
+    height: 160px;
+}
+
+.portrait .meme-scuba {
+    left: 20px;
+    top: 140px;
+    width: 300px;
+    height: 322px;
+}
+
+.portrait .maxwell__halo {
+    width: 540px;
+    height: 540px;
+}
+
+.portrait .maxwell__cat {
+    width: 400px;
+    height: 268px;
+}
+
+.portrait .maxwell__text {
+    font-size: 44px;
+    letter-spacing: 8px;
+}
+
+.portrait .combo {
+    bottom: 40px;
+}
+
+.portrait.touch .combo {
+    bottom: 240px;
+}
+
+.portrait .combo__label {
+    font-size: 32px;
+}
+
+.portrait .combo__bar {
+    width: 360px;
+    height: 30px;
+}
+
+.portrait .combo__timer {
+    width: 300px;
+}
+
+/* ---------- Menu principal : colonne unique, carrousel de musique en bas ---------- */
+
+.portrait .menu-root {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 32px 20px 20px 20px;
+}
+
+.portrait .menu-column {
+    width: auto;
+    flex-grow: 1;
+    flex-shrink: 1;
+    justify-content: center;
+}
+
+.portrait .menu-title {
+    margin-bottom: 16px;
+}
+
+.portrait .menu-title__main {
+    font-size: 84px;
+    letter-spacing: 6px;
+}
+
+.portrait .menu-title__accent {
+    font-size: 38px;
+    margin: 0 0 14px 8px;
+}
+
+.portrait .menu-panels {
+    min-height: 0;
+}
+
+.portrait Button.menu-button {
+    height: 78px;
+    margin-top: 14px;
+    font-size: 28px;
+}
+
+.portrait Button.menu-button--primary {
+    height: 96px;
+    font-size: 34px;
+}
+
+.portrait Button.menu-button--small {
+    height: 64px;
+    font-size: 22px;
+}
+
+.portrait Button.mode-card {
+    margin-top: 12px;
+    padding: 16px 20px 18px 20px;
+}
+
+.portrait .mode-card__title {
+    font-size: 28px;
+}
+
+.portrait .mode-card__record {
+    font-size: 12px;
+}
+
+/* Carrousel : seule la carte du morceau en cours reste, les flèches font défiler. */
+
+.portrait .carousel {
+    width: auto;
+    align-self: stretch;
+    flex-shrink: 0;
+}
+
+.portrait .carousel__cover--side {
+    display: none;
+}
+
+.portrait Button.carousel__arrow {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+}
+
+.portrait .carousel__current {
+    align-self: stretch;
+    margin: 4px 0;
+}
+
+.portrait .carousel__cover--current {
+    width: auto;
+    height: 130px;
+    align-self: stretch;
+}
+
+.portrait .carousel__info {
+    width: auto;
+    align-self: stretch;
+}
+
+.portrait .carousel__title {
+    font-size: 20px;
+}
+
+.portrait .carousel__artist {
+    font-size: 15px;
+}
+
+/* ---------- Options ---------- */
+
+.portrait .options-card {
+    height: 560px;
+}
+
+.portrait .options-card .unity-scroll-view__content-container {
+    padding: 6px 20px 18px 20px;
+}
+
+.portrait .options-row {
+    height: 60px;
+    margin: 2px -10px 0 -10px;
+    padding: 0 10px;
+}
+
+.portrait .options-row__label {
+    width: 118px;
+    font-size: 16px;
+}
+
+.portrait .options-choice__arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+}
+
+.portrait .options-choice__value {
+    width: 130px;
+    font-size: 15px;
+}
+
+.portrait .options-volume__bar {
+    height: 48px;
+}
+
+.portrait .options-volume__knob {
+    width: 26px;
+    height: 26px;
+    top: -9px;
+}
+
+/* Le bouton du curseur dépasse de la barre : la marge l'empêche de couvrir la valeur. */
+.portrait .options-volume__value {
+    width: 54px;
+    margin-left: 14px;
+    flex-shrink: 0;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.portrait .options-section {
+    font-size: 15px;
+}
+
+/* ---------- Casier et boutique : écrans plein écran en colonne ---------- */
+
+.portrait .screen {
+    padding: 20px 14px 14px 14px;
+}
+
+.portrait .screen__header {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.portrait .screen__titles {
+    width: 100%;
+}
+
+.portrait .screen__subtitle {
+    white-space: normal;
+}
+
+.portrait .screen__title {
+    font-size: 44px;
+    letter-spacing: 4px;
+}
+
+.portrait .shop__wallet,
+.portrait .screen__subtitle {
+    font-size: 14px;
+}
+
+.portrait Button.screen__button {
+    height: 52px;
+    padding: 0 16px;
+    margin-left: 8px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.portrait .picker__header {
+    flex-wrap: wrap;
+}
+
+.portrait .picker__title {
+    font-size: 26px;
+}
+
+.portrait .locker__body {
+    flex-direction: column;
+}
+
+/* L'aperçu (scène de 528×640) ne tient pas en portrait. */
+.portrait .locker__preview {
+    display: none;
+}
+
+.portrait .locker__tabs {
+    width: auto;
+    flex-direction: row;
+    margin: 0 0 10px 0;
+}
+
+.portrait Button.locker__tab {
+    flex-grow: 1;
+    height: 56px;
+    margin: 0 6px 0 0;
+    padding: 0 12px;
+    font-size: 15px;
+    -unity-text-align: middle-center;
+}
+
+.portrait Button.locker__tab--active {
+    translate: 0 0;
+}
+
+.portrait .item-grid {
+    padding: 6px 4px 24px 4px;
+}
+
+.portrait Button.item-card {
+    width: 226px;
+    height: 290px;
+    margin: 0 12px 12px 0;
+}
+
+.portrait Button.item-card--big {
+    width: 464px;
+    height: 280px;
+}
+
+.portrait .item-card__thumb {
+    height: 150px;
+}
+
+.portrait .item-card--big .item-card__thumb {
+    height: 150px;
+}
+
+.portrait Button.loadout-tile {
+    width: 226px;
+    height: 210px;
+    margin: 0 12px 12px 0;
+}
+
+.portrait .loadout-tile__thumb {
+    height: 124px;
+}
+
+.portrait .shop__section {
+    font-size: 22px;
+}
+
+.portrait .shop__section--featured {
+    font-size: 26px;
+}
+
+/* Fenêtres de la boutique et livre des compliments */
+
+.portrait .shop-dialog__panel {
+    flex-direction: column;
+    width: 504px;
+    max-height: 94%;
+    padding: 18px;
+}
+
+.portrait .shop-dialog__card {
+    margin: 0 0 14px 0;
+    align-self: center;
+}
+
+.portrait .shop-dialog__name {
+    font-size: 32px;
+}
+
+.portrait Button.shop-dialog__button {
+    height: 56px;
+    padding: 0 20px;
+    font-size: 16px;
+}
+
+.portrait .book__page {
+    width: 504px;
+    height: 740px;
+    padding: 24px 22px;
+    border-left-width: 16px;
+}
+
+.portrait .book__title {
+    font-size: 30px;
+}
+
+.portrait .book__word {
+    width: 150px;
+    font-size: 17px;
+}
+
+.portrait .book__item {
+    font-size: 14px;
+}
+
+.portrait .book__date {
+    display: none;
+}

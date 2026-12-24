@@ -82,7 +82,10 @@ namespace Tetris {
 
             _playButton.clicked += () => ShowPanel(_modesPanel, _firstModeButton);
             _optionsButton.clicked += ShowOptionsPanel;
-            root.Q<Button>("quit-button").clicked += Quit;
+            Button quitButton = root.Q<Button>("quit-button");
+            quitButton.clicked += Quit;
+            // Un téléphone se quitte avec le geste ou le bouton système.
+            if (UnityEngine.Device.Application.isMobilePlatform) quitButton.style.display = DisplayStyle.None;
             root.Q<Button>("back-button").clicked += ShowMainPanel;
             root.Q<Button>("options-back-button").clicked += ShowMainPanel;
             root.RegisterCallback<NavigationCancelEvent>(_ => OnCancel());
@@ -196,7 +199,7 @@ namespace Tetris {
         void CloseScreen() {
             HideScreen();
             _menuColumn.style.display = DisplayStyle.Flex;
-            _carousel.style.display = DisplayStyle.Flex;
+            UpdateCarousel();
             BuildModeCards(_modeList);
             Button focus = _screenButton;
             focus?.schedule.Execute(() => focus.Focus()).StartingIn(16);
@@ -223,12 +226,21 @@ namespace Tetris {
             _currentPanel.AddToClassList(PanelHiddenClass);
             _currentPanel.style.display = DisplayStyle.None;
             _currentPanel = show;
+            UpdateCarousel();
 
             show.style.display = DisplayStyle.Flex;
             show.schedule.Execute(() => {
                 show.RemoveFromClassList(PanelHiddenClass);
                 focus?.Focus();
             }).StartingIn(16);
+        }
+
+        /// <summary>
+        /// Le carrousel de musique est caché derrière un écran plein écran et, en portrait, hors du menu principal (pas la place).
+        /// </summary>
+        void UpdateCarousel() {
+            bool isVisible = _openScreen == null && (!ResponsiveUi.IsPortrait || _currentPanel == _mainPanel);
+            _carousel.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         void ShowToast(string message) {

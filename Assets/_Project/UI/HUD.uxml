@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Common.uss" />
     <Style src="HUD.uss" />
+    <Style src="Portrait.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
 
         <!-- Colonne gauche : mode, score, lignes, niveau ou temps -->
@@ -85,6 +86,36 @@
         <!-- Mèmes : Cursed Plankton -->
         <ui:VisualElement name="plankton" class="glass meme-plankton meme-plankton--hidden" picking-mode="Ignore">
             <ui:VisualElement class="meme-plankton__image" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- Boutons tactiles (visibles seulement sur un appareil tactile, voir TouchControls.cs) -->
+        <ui:VisualElement name="touch-controls" class="touch-controls" picking-mode="Ignore">
+            <ui:VisualElement class="touch-controls__top" picking-mode="Ignore">
+                <ui:VisualElement name="touch-pause" class="touch-button touch-button--small">
+                    <ui:VisualElement class="touch-icon-pause" picking-mode="Ignore">
+                        <ui:VisualElement class="touch-icon-pause__bar" picking-mode="Ignore" />
+                        <ui:VisualElement class="touch-icon-pause__bar" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="touch-controls__row" picking-mode="Ignore">
+                <ui:VisualElement class="touch-controls__group" picking-mode="Ignore">
+                    <ui:VisualElement name="touch-left" class="touch-button">
+                        <ui:VisualElement class="touch-icon touch-icon--left" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="touch-right" class="touch-button">
+                        <ui:VisualElement class="touch-icon touch-icon--right" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="touch-controls__group" picking-mode="Ignore">
+                    <ui:VisualElement name="touch-down" class="touch-button">
+                        <ui:VisualElement class="touch-icon touch-icon--down" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="touch-rotate" class="touch-button touch-button--main">
+                        <ui:VisualElement class="touch-icon-rotate" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
 
         <!-- Compte à rebours avant la partie -->
